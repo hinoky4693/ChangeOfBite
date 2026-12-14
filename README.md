@@ -1,65 +1,49 @@
-# 🥗 ChangeOfBite
+# ChangeOfBite | 식단 관리 서비스
 
-**ChangeOfBite**는 사용자의 건강 정보(키, 체중, 알레르기, 질병 등)를 기반으로  
-AI가 개인 맞춤형 식단을 추천해주고, 사용자는 이를 캘린더에 기록하고 관리할 수 있는 웹 서비스입니다.
+개인 건강 정보에 맞춘 식단 추천과 캘린더 기록을 목표로 개발한 SSAFY 교육 프로젝트입니다.
 
+## Tech Stack
 
-## 🧩 프로젝트 구성
+| Backend | Frontend |
+| --- | --- |
+| Java 17, Spring Boot, MyBatis, MySQL | Vue 3, Pinia, Vue Router, Axios |
+| JWT, WebSocket, Maven | Vite, vue-cal |
 
-| 파트 | 설명 |
-|------|------|
-| 🔙 Backend | Spring Boot 기반 API 서버 |
-| 🔜 Frontend | Vue 3 기반 싱글 페이지 애플리케이션 |
+## Project Structure
 
-
-## 🚀 주요 기능
-
-- 사용자 회원가입 및 로그인 (JWT 기반 인증)
-- 사용자 정보 입력 (키, 몸무게, 질병, 알레르기 등)
-- OpenAI API를 활용한 AI 맞춤 식단 추천
-- 식단 캘린더 UI를 통한 식단 관리
-- 커뮤니티 기능 (추후 확장 가능)
-
-
-## 🛠️ 사용 기술
-
-### ✅ 프론트엔드 (Vue 3)
-- Vue 3 + Composition API
-- Pinia (상태 관리)
-- Vue Router
-- Axios
-- vue-cal (캘린더 UI)
-
-### ✅ 백엔드 (Spring Boot)
-- Spring Boot 3.x
-- Spring Security + JWT
-- MyBatis
-- MySQL
-- OpenAI API 연동
-
-
-## 🗂️ 프로젝트 구조
-
-```
-ChangeOfBite/
-│
-├── 3Team_PJT_vue/     # 프론트엔드
-│   ├── App.vue
-│   ├── main.js
-│   ├── components/
-│   ├── views/
-│   ├── api/
-│   ├── router/
-│   └── stores/
-│
-├── 3team_pjt/         # 백엔드
-│   ├── src/
-│   ├── pom.xml
-│   └── HELP.md
+```mermaid
+flowchart LR
+    V[Vue Client] --> A[Spring Boot REST API]
+    V --> W[WebSocket]
+    A --> S[Service]
+    S --> M[MyBatis]
+    M --> DB[(MySQL)]
 ```
 
+| 모듈 | 경로 |
+| --- | --- |
+| Frontend | [3Team_PJT_vue/cob_vue](3Team_PJT_vue/cob_vue) |
+| Backend | [3team_pjt/COB/demo](3team_pjt/COB/demo) |
 
-## 🔮 향후 발전 방향
+## Features
 
-- 식단 기반 건강 통계 분석
-- 사용자 피드백 기반 식단 개선
+- 사용자 정보 및 JWT 인증
+- 식단 캘린더 조회 및 관리
+- 커뮤니티 게시판
+- WebSocket 기반 채팅과 파일 전송 관련 API
+
+AI 맞춤 식단 추천은 기존 프로젝트의 서비스 목표이며, 외부 API 연결 및 추천 결과의 품질은 별도 검증이 필요합니다.
+
+## Backend Code Guide
+
+- [UserRestController](3team_pjt/COB/demo/src/main/java/com/ssafy/cob/domain/user/controller/UserRestController.java)
+- [MealCalendarRestController](3team_pjt/COB/demo/src/main/java/com/ssafy/cob/domain/mealcalendar/controller/MealCalendarRestController.java)
+- [BoardRestController](3team_pjt/COB/demo/src/main/java/com/ssafy/cob/domain/community/controller/BoardRestController.java)
+- [WebSocketServer](3team_pjt/COB/demo/src/main/java/com/ssafy/cob/domain/chat/server/WebSocketServer.java)
+- [JwtInterceptor](3team_pjt/COB/demo/src/main/java/com/ssafy/cob/global/interceptor/JwtInterceptor.java)
+
+팀 전체 구현을 기준으로 설명하며 개인 기여 범위는 별도로 확인이 필요합니다.
+
+## Development Notes
+
+실행에는 DB와 외부 API 설정이 필요합니다. 실제 접속 정보와 비밀값은 문서에 포함하지 않습니다.
