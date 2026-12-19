@@ -25,7 +25,7 @@ flowchart LR
 | Frontend | [3Team_PJT_vue/cob_vue](3Team_PJT_vue/cob_vue) |
 | Backend | [3team_pjt/COB/demo](3team_pjt/COB/demo) |
 
-## Features
+## 팀에서 구현한 기능
 
 - 사용자 정보 및 JWT 인증
 - 식단 캘린더 조회 및 관리
@@ -42,7 +42,7 @@ AI 맞춤 식단 추천은 기존 프로젝트의 서비스 목표이며, 외부
 - [WebSocketServer](3team_pjt/COB/demo/src/main/java/com/ssafy/cob/domain/chat/server/WebSocketServer.java)
 - [JwtInterceptor](3team_pjt/COB/demo/src/main/java/com/ssafy/cob/global/interceptor/JwtInterceptor.java)
 
-팀 전체 구현을 기준으로 설명하며 개인 기여 범위는 별도로 확인이 필요합니다.
+위 링크는 팀 프로젝트의 기능별 진입점입니다.
 
 ## Development Notes
 
